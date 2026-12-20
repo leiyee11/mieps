@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
+import { SocialLinks } from "@/components/social-links";
 import { Container, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -33,6 +34,10 @@ export default function ContactPage() {
               To enable real inquiries, configure an approved MIEPS email
               address and a secure form-submission endpoint. No fake contact
               information is shown.
+            </div>
+            <div style={{ marginTop: 28 }}>
+              <Eyebrow>Connect</Eyebrow>
+              <SocialLinks variant="light" />
             </div>
           </div>
           <ContactForm />

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import type { Activity } from "@/data/site";
 import { formatDate, isUpcoming } from "@/lib/dates";
-import { SampleLabel } from "@/components/ui";
+import { Badge } from "@/components/ui";
 
 export function ActivityBrowser({
   items,
@@ -29,16 +30,19 @@ export function ActivityBrowser({
     .sort((a, b) => b.date.localeCompare(a.date));
 
   const renderCard = (item: Activity) => (
-    <article className="activity-card" key={item.slug}>
+    <article className="activity-card h-full" key={item.slug}>
       <div className="activity-card-top">
-        <span className="activity-date">{formatDate(item.date)}</span>
-        <SampleLabel>Sample listing</SampleLabel>
+        <Badge variant="default">{item.category}</Badge>
+        <span className="activity-date">{item.dateLabel || formatDate(item.date)}</span>
       </div>
       <h3>{item.title}</h3>
-      <p>{item.description}</p>
-      <p className="activity-location">{item.category} · {item.location}</p>
-      <Link className="arrow-link" href={`${detailPrefix}/${item.slug}`} style={{ marginTop: 16 }}>
-        View details
+      <p>{item.description ?? "Listed in the MIEPS activities directory."}</p>
+      {item.location && (
+        <p className="activity-location">{item.location}</p>
+      )}
+      <Link className="arrow-link" href={`${detailPrefix}/${item.slug}`} style={{ marginTop: 18 }}>
+        <span>View details</span>
+        <ArrowRight size={15} aria-hidden="true" />
       </Link>
     </article>
   );
@@ -73,7 +77,9 @@ export function ActivityBrowser({
           {archive.length ? <div className="activity-grid">{archive.map(renderCard)}</div> : <p className="empty-note empty-note-light">No archived listings in this category.</p>}
         </div>
       </div>
-      <p className="research-disclaimer">Every displayed activity is mock data. Confirmed dates, registration details, and locations are not yet available.</p>
+      <p className="research-disclaimer">
+        Listings are from the MIEPS activities directory. Dates and descriptions are shown as published; locations are omitted where the source does not specify them.
+      </p>
     </>
   );
 }

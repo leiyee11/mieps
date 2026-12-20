@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "mieps-website",
+  "name": "mieps",
   "compatibility_date": "2026-11-14",
   "main": "vinext/server/fetch-handler",
   "assets": {

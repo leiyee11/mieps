@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
-import { ButtonLink, Container, Eyebrow, SampleLabel } from "@/components/ui";
+import { ArrowUpRight } from "lucide-react";
+import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { activities, siteImages } from "@/data/site";
-import { formatDate } from "@/lib/dates";
 
 export function generateStaticParams() {
   return activities.map((activity) => ({ slug: activity.slug }));
@@ -18,7 +18,7 @@ export async function generateMetadata({
   const activity = activities.find((item) => item.slug === slug);
   return activity ? {
     title: activity.title,
-    description: activity.description,
+    description: activity.description ?? `${activity.title} in the MIEPS activities archive.`,
     alternates: { canonical: `/activities/${activity.slug}` },
   } : {};
 }
@@ -36,23 +36,25 @@ export default async function ActivityDetailPage({
     <>
       <PageHero
         image={siteImages.education}
-        imageAlt="Illustrative hands examining a mineral sample"
+        imageAlt="Geological materials illustrating MIEPS educational activities"
         eyebrow={`Education & activities · ${activity.category}`}
         title={activity.title}
-        description={activity.description}
+        description={activity.description ?? "Listed in the MIEPS activities directory."}
         crumb="Education & activities"
       />
       <section className="page-section">
         <Container className="page-intro">
           <div>
-            <Eyebrow>Activity listing · Sample</Eyebrow>
-            <h2>{formatDate(activity.date)}</h2>
+            <Eyebrow>Activity archive · {activity.category}</Eyebrow>
+            <h2>{activity.dateLabel}</h2>
           </div>
           <div className="page-intro-copy">
-            <p>{activity.description}</p>
-            <p>Location: {activity.location}</p>
-            <SampleLabel>Mock activity data — not a confirmed opportunity</SampleLabel>
-            <p>Registration information and participation details have not been supplied.</p>
+            <p>{activity.description ?? "Listed in the MIEPS activities directory."}</p>
+            <p><strong>Location:</strong> {activity.location ?? "Not specified in the source listing."}</p>
+            {activity.sourceNote && <p>{activity.sourceNote}</p>}
+            <a className="text-link" href="https://mieps-edu.org/activities/" target="_blank" rel="noreferrer">
+              View MIEPS activities source <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
             <ButtonLink href="/education">Back to education &amp; activities</ButtonLink>
           </div>
         </Container>

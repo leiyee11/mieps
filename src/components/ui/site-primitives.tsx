@@ -3,13 +3,32 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/reveal";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
-export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`container ${className}`}>{children}</div>;
+export function Container({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <div className={cn("container", className)}>{children}</div>;
 }
 
-export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return <p className={`eyebrow ${light ? "eyebrow-light" : ""}`}>{children}</p>;
+export function Eyebrow({
+  children,
+  light = false,
+}: {
+  children: ReactNode;
+  light?: boolean;
+}) {
+  return (
+    <p className={cn("eyebrow", light && "eyebrow-light")}>
+      {children}
+    </p>
+  );
 }
 
 export function SectionHeading({
@@ -24,7 +43,7 @@ export function SectionHeading({
   light?: boolean;
 }) {
   return (
-    <div className={`section-heading ${light ? "section-heading-light" : ""}`}>
+    <div className={cn("section-heading", light && "section-heading-light")}>
       <Eyebrow light={light}>{eyebrow}</Eyebrow>
       <h2>{title}</h2>
       {description && <p className="section-lead">{description}</p>}
@@ -42,7 +61,7 @@ export function ArrowLink({
   light?: boolean;
 }) {
   return (
-    <Link className={`arrow-link ${light ? "arrow-link-light" : ""}`} href={href}>
+    <Link className={cn("arrow-link", light && "arrow-link-light")} href={href}>
       <span>{children}</span>
       <ArrowRight size={17} aria-hidden="true" />
     </Link>
@@ -74,8 +93,6 @@ export function ResearchCard({
             fill
             sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
           />
-          <span className="card-index">0{index + 1}</span>
-          <span className="image-context-label">Illustrative image</span>
         </div>
         <div className="research-card-copy">
           <h3>{title}</h3>
@@ -89,8 +106,12 @@ export function ResearchCard({
   );
 }
 
-export function SampleLabel({ children = "Illustrative sample content" }: { children?: ReactNode }) {
-  return <span className="sample-label">{children}</span>;
+export function SampleLabel({
+  children = "Illustrative sample content",
+}: {
+  children?: ReactNode;
+}) {
+  return <Badge variant="gold">{children}</Badge>;
 }
 
 export function ButtonLink({
@@ -102,10 +123,19 @@ export function ButtonLink({
   children: ReactNode;
   variant?: "primary" | "outline" | "light";
 }) {
+  const mappedVariant =
+    variant === "primary" ? "gold" : variant === "outline" ? "glass" : "glass";
+
   return (
-    <Link className={`button button-${variant}`} href={href}>
-      {children}
-      <ArrowRight size={16} aria-hidden="true" />
-    </Link>
+    <Button asChild variant={mappedVariant} size="lg" className="group">
+      <Link href={href}>
+        <span>{children}</span>
+        <ArrowRight
+          size={16}
+          aria-hidden="true"
+          className="transition-transform duration-300 group-hover:translate-x-1"
+        />
+      </Link>
+    </Button>
   );
 }

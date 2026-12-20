@@ -1,7 +1,10 @@
 import type { Activity } from "@/data/site";
 
-export function isUpcoming(item: Activity, now = new Date()) {
-  const date = new Date(`${item.date}T23:59:59`);
+export function isUpcoming(
+  item: Pick<Activity, "date" | "endDate">,
+  now = new Date(),
+) {
+  const date = new Date(`${item.endDate ?? item.date}T23:59:59`);
   return date.getTime() >= now.getTime();
 }
 

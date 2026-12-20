@@ -43,10 +43,10 @@ export function Navigation() {
         <Link className="brand" href="/" aria-label="MIEPS home">
           <Image
             className="brand-logo"
-            src="/images/logo.png"
+            src={solid ? "/images/logo-dark.png" : "/images/logo.png"}
             alt="Myanmar Institute of Earth and Planetary Sciences"
-            width={740}
-            height={487}
+            width={696}
+            height={442}
             priority
           />
         </Link>

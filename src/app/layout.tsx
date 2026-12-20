@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { PageTransition } from "@/components/page-transition";
+import { ScrollProgressBar } from "@/components/scroll-3d";
 import "./globals.css";
 
 const siteUrl = "https://mieps-edu.org";
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en">
       <body>
+        <ScrollProgressBar />
         <a className="skip-link" href="#main-content">Skip to content</a>
         <Navigation />
         <main id="main-content"><PageTransition>{children}</PageTransition></main>

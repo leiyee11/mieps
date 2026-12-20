@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { Button, Input, Label, Textarea } from "@/components/ui";
 
 type FormFields = {
   name: string;
@@ -42,14 +43,38 @@ export function ContactForm() {
     <form className="contact-form" onSubmit={submit} noValidate>
       <div className="form-row">
         <Field label="Name" error={errors.name}>
-          <input id="contact-name" autoComplete="name" value={fields.name} onChange={(event) => update("name", event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} />
+          <Input
+            id="contact-name"
+            autoComplete="name"
+            placeholder="Your full name"
+            value={fields.name}
+            onChange={(event) => update("name", event.target.value)}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "contact-name-error" : undefined}
+          />
         </Field>
         <Field label="Email" error={errors.email}>
-          <input id="contact-email" type="email" autoComplete="email" value={fields.email} onChange={(event) => update("email", event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} />
+          <Input
+            id="contact-email"
+            type="email"
+            autoComplete="email"
+            placeholder="you@institution.org"
+            value={fields.email}
+            onChange={(event) => update("email", event.target.value)}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "contact-email-error" : undefined}
+          />
         </Field>
       </div>
       <Field label="Inquiry category" error={errors.inquiry}>
-        <select id="contact-inquiry" value={fields.inquiry} onChange={(event) => update("inquiry", event.target.value)} aria-invalid={Boolean(errors.inquiry)} aria-describedby={errors.inquiry ? "contact-inquiry-error" : undefined}>
+        <select
+          id="contact-inquiry"
+          className="flex h-11 w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-mineral aria-[invalid=true]:border-destructive"
+          value={fields.inquiry}
+          onChange={(event) => update("inquiry", event.target.value)}
+          aria-invalid={Boolean(errors.inquiry)}
+          aria-describedby={errors.inquiry ? "contact-inquiry-error" : undefined}
+        >
           <option value="">Select a category</option>
           <option value="research">Research</option>
           <option value="education">Education or activities</option>
@@ -58,11 +83,32 @@ export function ContactForm() {
         </select>
       </Field>
       <Field label="Message" error={errors.message}>
-        <textarea id="contact-message" value={fields.message} onChange={(event) => update("message", event.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} />
+        <Textarea
+          id="contact-message"
+          placeholder="Tell us about your question, research topic, or collaboration idea..."
+          value={fields.message}
+          onChange={(event) => update("message", event.target.value)}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
+        />
       </Field>
       <p className="form-footnote">Demo form only. Submissions are not transmitted or stored.</p>
-      {status && <p className={`form-status ${Object.keys(errors).length ? "form-status-error" : ""}`} role="status">{status}</p>}
-      <button className="button button-primary form-submit" type="submit">Validate message <ArrowRight size={16} aria-hidden="true" /></button>
+      {status && (
+        <p
+          className={`form-status ${Object.keys(errors).length ? "form-status-error" : ""}`}
+          role="status"
+        >
+          {status}
+        </p>
+      )}
+      <Button variant="gold" size="lg" className="form-submit group" type="submit">
+        <span>Validate message</span>
+        <ArrowRight
+          size={16}
+          aria-hidden="true"
+          className="transition-transform duration-300 group-hover:translate-x-1"
+        />
+      </Button>
     </form>
   );
 }
@@ -79,7 +125,7 @@ function Field({
   const id = children.props.id;
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      <Label htmlFor={id}>{label}</Label>
       {children}
       {error && <span className="field-error" id={`${id}-error`}>{error}</span>}
     </div>

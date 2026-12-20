@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { navItems, researchAreas } from "@/data/site";
 import { Container } from "@/components/ui";
+import { SocialLinks } from "@/components/social-links";
 
 export function Footer() {
   return (
@@ -15,15 +16,16 @@ export function Footer() {
                 className="brand-logo"
                 src="/images/logo.png"
                 alt="Myanmar Institute of Earth and Planetary Sciences"
-                width={740}
-                height={487}
+                width={696}
+                height={442}
               />
             </Link>
             <p>
               Advancing earth and planetary sciences through research, education,
               collaboration, and community engagement.
             </p>
-            <span className="footer-note">Institutional details are awaiting verification. Photography is illustrative and does not document MIEPS projects or personnel.</span>
+            <SocialLinks variant="dark" className="my-4" />
+            <span className="footer-note">Institutional information and advisor summaries are adapted from published MIEPS pages. Landscape photography is illustrative.</span>
           </div>
           <div className="footer-column">
             <h2>Explore</h2>

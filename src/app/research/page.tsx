@@ -16,23 +16,23 @@ export default function ResearchPage() {
         image={siteImages.research}
         imageAlt="Illustrative geological fissure through a rocky landscape"
         eyebrow="Research"
-        title="Questions about Earth, explored together."
-        description="Explore the four research themes named in the project brief. Specific MIEPS projects, publications, and researchers will be added when verified."
+        title="Research areas at MIEPS."
+        description="The MIEPS website lists four areas under its research projects: Speleology, Mining Geology, Natural Disaster, and Resource and Environment."
         crumb="Research"
       />
       <section className="page-section section-tint">
         <Container>
           <SectionHeading
-            eyebrow="Research themes"
-            title="Earth’s many interconnected systems."
-            description="The summaries describe scientific subject areas and do not claim specific institute activity or findings."
+            eyebrow="Research areas"
+            title="Four areas named by the institute."
+            description="The published source identifies these areas but does not provide named project summaries, publications, or researcher assignments."
           />
           <div className="research-grid">
             {researchAreas.map((area, index) => (
               <ResearchCard
                 key={area.slug}
                 title={area.title}
-                description={area.short}
+                description="Research area listed by MIEPS."
                 image={area.image}
                 imageAlt={area.imageAlt}
                 href={`/research/${area.slug}`}
@@ -44,10 +44,16 @@ export default function ResearchPage() {
       </section>
       <section className="page-section">
         <Container className="page-intro">
-          <h2>Research stories &amp; publications</h2>
+          <div>
+            <h2>Research stories and publications</h2>
+          </div>
           <div className="page-intro-copy">
-            <p>Verified research projects, publications, contributors, and dates have not been provided for this build.</p>
-            <p>Each research page includes editable sections to add approved project information without changing its layout.</p>
+            <p>
+              The MIEPS source website does not list project descriptions,
+              publication records, or research staff for these areas. The
+              research pages preserve the published categories without
+              attributing unverified work or findings to the institute.
+            </p>
             <ArrowLink href="/contact">Research inquiries</ArrowLink>
           </div>
         </Container>

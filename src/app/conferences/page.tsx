@@ -18,16 +18,16 @@ export default function ConferencesPage() {
         image={siteImages.conferences}
         imageAlt="Illustrative strata visible in an exposed rock face"
         eyebrow="Conferences"
-        title="Ideas move forward when we meet."
-        description="Explore current listings and archived conferences. Sample records are separated by date and are not confirmed MIEPS events."
+        title="Scientific exchange, recorded and accessible."
+        description="Browse conference information published by MIEPS. Past events are kept in the archive rather than presented as upcoming opportunities."
         crumb="Conferences"
       />
       <section className="page-section section-tint">
         <Container>
           <SectionHeading
             eyebrow="Conference hub"
-            title="A shared space for scientific exchange."
-            description="Conference programs, schedules, speakers, abstract submission, and registration details are structured for future verified information."
+            title="MIEPS conference archive."
+            description="The source website lists a memorial conference on the March 28, 2025 M7.7 Myanmar earthquake, held online in March 2026."
           />
           <ActivityBrowser items={conferences} detailPrefix="/conferences" archiveLabel="Previous conferences" />
         </Container>

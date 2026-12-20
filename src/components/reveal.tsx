@@ -17,10 +17,35 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={
+        reduceMotion
+          ? false
+          : {
+              opacity: 0,
+              y: 30,
+              rotateX: 10,
+              scale: 0.97,
+              transformPerspective: 1100,
+            }
+      }
+      whileInView={
+        reduceMotion
+          ? undefined
+          : {
+              opacity: 1,
+              y: 0,
+              rotateX: 0,
+              scale: 1,
+              transformPerspective: 1100,
+            }
+      }
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{
+        duration: reduceMotion ? 0 : 0.72,
+        delay: reduceMotion ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      style={reduceMotion ? undefined : { transformOrigin: "50% 100%" }}
     >
       {children}
     </motion.div>

@@ -5,7 +5,15 @@ const config = [
   ...nextVitals,
   ...nextTypescript,
   {
-    ignores: [".next/**", "dist/**", ".vinext/**", ".wrangler/**", "node_modules/**", "next-env.d.ts"],
+    ignores: [
+      ".next/**",
+      "dist/**",
+      ".vinext/**",
+      ".wrangler/**",
+      "node_modules/**",
+      "next-env.d.ts",
+      "public/maplibre-gl-worker.js",
+    ],
   },
 ];
 

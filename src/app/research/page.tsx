@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
-import { ArrowLink, Container, ResearchCard, SectionHeading } from "@/components/ui";
+import { Container, ResearchCard, SectionHeading } from "@/components/ui";
 import { researchAreas, siteImages } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -39,22 +39,6 @@ export default function ResearchPage() {
                 index={index}
               />
             ))}
-          </div>
-        </Container>
-      </section>
-      <section className="page-section">
-        <Container className="page-intro">
-          <div>
-            <h2>Research stories and publications</h2>
-          </div>
-          <div className="page-intro-copy">
-            <p>
-              The MIEPS source website does not list project descriptions,
-              publication records, or research staff for these areas. The
-              research pages preserve the published categories without
-              attributing unverified work or findings to the institute.
-            </p>
-            <ArrowLink href="/contact">Research inquiries</ArrowLink>
           </div>
         </Container>
       </section>

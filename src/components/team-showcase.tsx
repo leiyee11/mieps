@@ -85,7 +85,7 @@ export function TeamSectionList({
                 />
               </div>
               <div className="prof-dialog-identity">
-                <Badge variant={selected.role === "President" ? "gold" : "glass"}>
+                <Badge variant={selected.role === "President" ? "goldSolid" : "glass"}>
                   {selected.role === "President" ? "Institute President" : "Advisory Board"}
                 </Badge>
                 <h2 id="professor-dialog-title">{selected.name}</h2>
@@ -98,7 +98,7 @@ export function TeamSectionList({
               </div>
             </div>
 
-            <div className="prof-dialog-body">
+            <div className="prof-dialog-body" data-lenis-prevent>
               <div className="prof-dialog-section">
                 <h3 className="prof-dialog-label">
                   <Sparkles size={14} aria-hidden="true" />

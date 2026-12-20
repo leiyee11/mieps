@@ -1,24 +1,73 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  GraduationCap,
+  Mail,
+  MessageSquare,
+  Microscope,
+} from "lucide-react";
 import { Button, Input, Label, Textarea } from "@/components/ui";
+
+type InquiryKey = "research" | "education" | "conference" | "general";
 
 type FormFields = {
   name: string;
   email: string;
-  inquiry: string;
+  inquiry: InquiryKey;
   message: string;
 };
 
-const initialFields: FormFields = { name: "", email: "", inquiry: "", message: "" };
+const inquiryOptions: {
+  key: InquiryKey;
+  label: string;
+  recipient: string;
+  icon: typeof Microscope;
+}[] = [
+  {
+    key: "research",
+    label: "Research",
+    recipient: "mthant@mieps-edu.org",
+    icon: Microscope,
+  },
+  {
+    key: "education",
+    label: "Education & Courses",
+    recipient: "studadmin@mieps-edu.org",
+    icon: GraduationCap,
+  },
+  {
+    key: "conference",
+    label: "Conferences",
+    recipient: "admin@mieps-edu.org",
+    icon: Compass,
+  },
+  {
+    key: "general",
+    label: "General Inquiry",
+    recipient: "admin@mieps-edu.org",
+    icon: MessageSquare,
+  },
+];
+
+const initialFields: FormFields = {
+  name: "",
+  email: "",
+  inquiry: "general",
+  message: "",
+};
 
 export function ContactForm() {
   const [fields, setFields] = useState(initialFields);
-  const [errors, setErrors] = useState<Partial<FormFields>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof FormFields, string>>>({});
   const [status, setStatus] = useState("");
 
-  function update(field: keyof FormFields, value: string) {
+  const activeOption =
+    inquiryOptions.find((opt) => opt.key === fields.inquiry) ?? inquiryOptions[3];
+
+  function update<K extends keyof FormFields>(field: K, value: FormFields[K]) {
     setFields((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
     setStatus("");
@@ -26,21 +75,72 @@ export function ContactForm() {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const nextErrors: Partial<FormFields> = {};
+    const nextErrors: Partial<Record<keyof FormFields, string>> = {};
     if (!fields.name.trim()) nextErrors.name = "Enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) nextErrors.email = "Enter a valid email address.";
-    if (!fields.inquiry) nextErrors.inquiry = "Choose an inquiry category.";
-    if (fields.message.trim().length < 10) nextErrors.message = "Write at least 10 characters.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
+      nextErrors.email = "Enter a valid email address.";
+    }
+    if (fields.message.trim().length < 10) {
+      nextErrors.message = "Write at least 10 characters.";
+    }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) {
       setStatus("Please review the highlighted fields.");
       return;
     }
-    setStatus("Your details passed the demo form checks. This site is not connected to a submission service, so your message was not sent.");
+
+    const subject = encodeURIComponent(
+      `[MIEPS — ${activeOption.label}] Inquiry from ${fields.name.trim()}`,
+    );
+    const body = encodeURIComponent(
+      `Name: ${fields.name.trim()}\nEmail: ${fields.email.trim()}\nTopic: ${activeOption.label}\n\n${fields.message.trim()}`,
+    );
+    window.location.href = `mailto:${activeOption.recipient}?subject=${subject}&body=${body}`;
+    setStatus(
+      `Message ready. Opening your email client addressed to ${activeOption.recipient}.`,
+    );
   }
 
   return (
     <form className="contact-form" onSubmit={submit} noValidate>
+      <div className="contact-form-header">
+        <div>
+          <h3>Compose an inquiry</h3>
+          <p>Choose a topic and we will route your email to the right office.</p>
+        </div>
+        <div className="contact-routing-pill">
+          <Mail size={13} aria-hidden="true" />
+          <span>{activeOption.recipient}</span>
+        </div>
+      </div>
+
+      <div className="field">
+        <Label>Inquiry category</Label>
+        <div
+          className="inquiry-pill-grid"
+          role="radiogroup"
+          aria-label="Inquiry category"
+        >
+          {inquiryOptions.map((opt) => {
+            const Icon = opt.icon;
+            const selected = fields.inquiry === opt.key;
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                className={`inquiry-pill ${selected ? "is-selected" : ""}`}
+                onClick={() => update("inquiry", opt.key)}
+              >
+                <Icon size={15} aria-hidden="true" />
+                <span>{opt.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="form-row">
         <Field label="Name" error={errors.name}>
           <Input
@@ -66,22 +166,7 @@ export function ContactForm() {
           />
         </Field>
       </div>
-      <Field label="Inquiry category" error={errors.inquiry}>
-        <select
-          id="contact-inquiry"
-          className="flex h-11 w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-mineral aria-[invalid=true]:border-destructive"
-          value={fields.inquiry}
-          onChange={(event) => update("inquiry", event.target.value)}
-          aria-invalid={Boolean(errors.inquiry)}
-          aria-describedby={errors.inquiry ? "contact-inquiry-error" : undefined}
-        >
-          <option value="">Select a category</option>
-          <option value="research">Research</option>
-          <option value="education">Education or activities</option>
-          <option value="conference">Conferences</option>
-          <option value="general">General inquiry</option>
-        </select>
-      </Field>
+
       <Field label="Message" error={errors.message}>
         <Textarea
           id="contact-message"
@@ -92,7 +177,7 @@ export function ContactForm() {
           aria-describedby={errors.message ? "contact-message-error" : undefined}
         />
       </Field>
-      <p className="form-footnote">Demo form only. Submissions are not transmitted or stored.</p>
+
       {status && (
         <p
           className={`form-status ${Object.keys(errors).length ? "form-status-error" : ""}`}
@@ -101,14 +186,21 @@ export function ContactForm() {
           {status}
         </p>
       )}
-      <Button variant="gold" size="lg" className="form-submit group" type="submit">
-        <span>Validate message</span>
-        <ArrowRight
-          size={16}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:translate-x-1"
-        />
-      </Button>
+
+      <div className="contact-form-footer">
+        <p className="form-footnote">
+          Opens your email client addressed to{" "}
+          <strong>{activeOption.recipient}</strong>.
+        </p>
+        <Button variant="gold" size="default" className="form-submit group" type="submit">
+          <span>Send message</span>
+          <ArrowRight
+            size={16}
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:translate-x-1"
+          />
+        </Button>
+      </div>
     </form>
   );
 }
@@ -127,7 +219,11 @@ function Field({
     <div className="field">
       <Label htmlFor={id}>{label}</Label>
       {children}
-      {error && <span className="field-error" id={`${id}-error`}>{error}</span>}
+      {error && (
+        <span className="field-error" id={`${id}-error`}>
+          {error}
+        </span>
+      )}
     </div>
   );
 }

@@ -62,9 +62,6 @@ export default function EarthquakeSafetyPage() {
                 workplaces to plan ahead and to consider people who may need
                 additional support.
               </p>
-              <a className="text-link" href={earthquakeSafety.sourceUrl} target="_blank" rel="noreferrer">
-                Open the original MIEPS Burmese guide <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
             </div>
           </div>
           <div style={{ marginTop: 52 }}>

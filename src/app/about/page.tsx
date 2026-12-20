@@ -1,10 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { Compass, Globe2, GraduationCap, Microscope } from "lucide-react";
 import { OrganizationChart } from "@/components/organization-chart";
 import { TeamSectionList } from "@/components/team-showcase";
 import { HeroDepth3D, ScrollStage3D } from "@/components/scroll-3d";
+import { CloudLayer } from "@/components/cloud-layer";
+import { RouteBreadcrumb } from "@/components/route-breadcrumb";
 import { Badge, ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { siteImages, team } from "@/data/site";
 
@@ -50,13 +51,12 @@ export default function AboutPage() {
             sizes="100vw"
           />
         </div>
+        <CloudLayer className="page-hero-clouds" />
+        <div className="contour-lines" aria-hidden="true" />
+        <div className="film-grain" aria-hidden="true" />
         <Container className="about-hero-content">
           <HeroDepth3D>
-            <div className="breadcrumb">
-              <Link href="/">Home</Link>
-              <span>/</span>
-              <span>About</span>
-            </div>
+            <RouteBreadcrumb />
             <div className="about-hero-grid">
               <div className="about-hero-main">
                 <Eyebrow light>About the institute</Eyebrow>

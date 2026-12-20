@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { ButtonLink, Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { conferences, siteImages } from "@/data/site";
@@ -60,9 +59,6 @@ export default async function ConferenceDetailPage({
               <p><strong>Theme:</strong> {event.theme}</p>
               <p><strong>Abstract deadline:</strong> March 13, 2026</p>
               {event.sourceNote && <p>{event.sourceNote}</p>}
-              <a className="text-link" href={event.sourceUrl} target="_blank" rel="noreferrer">
-                View original MIEPS announcement <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </Container>

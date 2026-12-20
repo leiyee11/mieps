@@ -23,14 +23,20 @@ export function Dialog({
 
   React.useEffect(() => {
     if (!open) return;
-    const previousOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.dispatchEvent(new CustomEvent("mieps:scroll-lock", { detail: true }));
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") onOpenChange(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.dispatchEvent(new CustomEvent("mieps:scroll-lock", { detail: false }));
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [open, onOpenChange]);
@@ -40,7 +46,11 @@ export function Dialog({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="dialog-root" role="presentation">
+        <div
+          className="dialog-root"
+          role="presentation"
+          data-lenis-prevent
+        >
           <motion.div
             className="dialog-overlay"
             initial={reduceMotion ? false : { opacity: 0 }}
@@ -50,7 +60,11 @@ export function Dialog({
             onClick={() => onOpenChange(false)}
             aria-hidden="true"
           />
-          <div className="dialog-positioner" onClick={() => onOpenChange(false)}>
+          <div
+            className="dialog-positioner"
+            onClick={() => onOpenChange(false)}
+            data-lenis-prevent
+          >
             <motion.div
               role="dialog"
               aria-modal="true"
@@ -61,6 +75,7 @@ export function Dialog({
               exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               onClick={(event) => event.stopPropagation()}
+              data-lenis-prevent
             >
               <button
                 type="button"

@@ -605,4 +605,28 @@ export const socialLinks: SocialLink[] = [
   { platform: "instagram", label: "MIEPS on Instagram", href: "https://www.instagram.com" },
 ];
 
+export type ContactEmail = {
+  label: string;
+  email: string;
+  note: string;
+};
+
+export const contactEmails: ContactEmail[] = [
+  {
+    label: "General Administration",
+    email: "admin@mieps-edu.org",
+    note: "Institutional inquiries, collaborations, and general correspondence",
+  },
+  {
+    label: "Student Administration",
+    email: "studadmin@mieps-edu.org",
+    note: "Courses, registration, lectures, and student support",
+  },
+  {
+    label: "President’s Office",
+    email: "mthant@mieps-edu.org",
+    note: "Prof. Myo Thant — Research leadership and academic partnerships",
+  },
+];
+
 export const homeImage = siteImages.hero;

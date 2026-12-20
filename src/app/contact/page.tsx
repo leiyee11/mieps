@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
+import { ContactChannels } from "@/components/contact-channels";
 import { ContactForm } from "@/components/contact-form";
-import { SocialLinks } from "@/components/social-links";
-import { Container, Eyebrow } from "@/components/ui";
+import { Container } from "@/components/ui";
+import { siteImages } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,33 +14,17 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="page-hero">
-        <Container className="page-hero-content">
-          <div className="breadcrumb"><Link href="/">Home</Link><span>/</span><span>Contact</span></div>
-          <Eyebrow light>Contact</Eyebrow>
-          <h1>Start a conversation.</h1>
-          <p>For research, education, and general inquiries. Verified contact information is not yet available.</p>
-        </Container>
-      </section>
-      <section className="page-section">
+      <PageHero
+        image={siteImages.myanmar}
+        imageAlt="Mountain ridges and waters illustrating Myanmar's landscape"
+        eyebrow="Contact"
+        title="Start a conversation."
+        description="Reach the Myanmar Institute of Earth and Planetary Sciences for research collaborations, student administration, and institutional inquiries."
+        crumb="Contact"
+      />
+      <section className="page-section section-tint">
         <Container className="contact-grid">
-          <div className="contact-copy">
-            <Eyebrow>Get in touch</Eyebrow>
-            <h2>We welcome thoughtful questions about earth science.</h2>
-            <p>
-              This contact form is a frontend demonstration only. It validates
-              entries in your browser and does not send or store a message.
-            </p>
-            <div className="sample-notice">
-              To enable real inquiries, configure an approved MIEPS email
-              address and a secure form-submission endpoint. No fake contact
-              information is shown.
-            </div>
-            <div style={{ marginTop: 28 }}>
-              <Eyebrow>Connect</Eyebrow>
-              <SocialLinks variant="light" />
-            </div>
-          </div>
+          <ContactChannels />
           <ContactForm />
         </Container>
       </section>

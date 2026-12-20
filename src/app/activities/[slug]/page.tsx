@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
-import { ArrowUpRight } from "lucide-react";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { activities, siteImages } from "@/data/site";
 
@@ -52,9 +51,6 @@ export default async function ActivityDetailPage({
             <p>{activity.description ?? "Listed in the MIEPS activities directory."}</p>
             <p><strong>Location:</strong> {activity.location ?? "Not specified in the source listing."}</p>
             {activity.sourceNote && <p>{activity.sourceNote}</p>}
-            <a className="text-link" href="https://mieps-edu.org/activities/" target="_blank" rel="noreferrer">
-              View MIEPS activities source <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
             <ButtonLink href="/education">Back to education &amp; activities</ButtonLink>
           </div>
         </Container>

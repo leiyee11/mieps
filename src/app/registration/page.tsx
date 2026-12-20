@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
 import { Container, Eyebrow, SectionHeading } from "@/components/ui";
 import { featuredCourse, siteImages } from "@/data/site";
@@ -56,9 +55,6 @@ export default function RegistrationPage() {
               </p>
               <p>{featuredCourse.completionNote}</p>
               <p>{featuredCourse.creditNote}</p>
-              <a className="text-link" href={featuredCourse.sourceUrl} target="_blank" rel="noreferrer">
-                View original MIEPS announcement <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </Container>

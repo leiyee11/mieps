@@ -1508,7 +1508,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .lang-btn {
   padding: 5px 12px; border: 0; border-radius: 999px; background: transparent;
-  color: rgb(var(--paper-rgb) / 0.8); font-size: 12px; font-weight: 700; cursor: pointer;
+  color: rgb(var(--paper-rgb) / 0.8); font-size: 12px; font-weight: 700; line-height: 1.45; cursor: pointer;
   transition: background .2s ease, color .2s ease;
 }
 .lang-switch-light .lang-btn { color: var(--color-muted); }
@@ -2301,6 +2301,116 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Myanmar (Burmese) Typography Scale & Safe Line-Height (Zero Glyph Overlap) */
+.font-myanmar-active {
+  font-family: var(--font-myanmar), var(--font-body), sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+.font-myanmar-active h1,
+.font-myanmar-active h2,
+.font-myanmar-active h3,
+.font-myanmar-active h4 {
+  font-family: var(--font-myanmar), var(--font-display), sans-serif;
+  line-height: 1.68;
+  letter-spacing: 0;
+}
+.font-myanmar-active p,
+.font-myanmar-active li,
+.font-myanmar-active a,
+.font-myanmar-active button,
+.font-myanmar-active span {
+  letter-spacing: 0;
+}
+.font-myanmar-active .reveal-word-mask {
+  vertical-align: baseline;
+  overflow: visible;
+  padding: 0.08em 0;
+}
+.font-myanmar-active .reveal-word {
+  line-height: inherit;
+}
+.font-myanmar-active .pill-nav-link {
+  padding: 7px 11px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  white-space: nowrap;
+}
+.font-myanmar-active .mobile-nav-link {
+  font-size: 15px;
+  line-height: 1.85;
+}
+.font-myanmar-active .hero-monument-title {
+  font-family: var(--font-myanmar), sans-serif;
+  font-size: clamp(28px, 3.9vw, 52px);
+  font-weight: 600;
+  line-height: 1.65;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.font-myanmar-active .hero-monument-title span {
+  padding: 3px 0;
+}
+.font-myanmar-active .hero-statement-eyebrow,
+.font-myanmar-active .hero-highlight-top {
+  font-size: 12px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.font-myanmar-active .hero-statement-lines {
+  font-family: var(--font-myanmar), sans-serif;
+  font-size: 14px;
+  line-height: 2.05;
+}
+.font-myanmar-active .hero-statement-lines span + span {
+  margin-top: 4px;
+}
+.font-myanmar-active .intro-serif-title,
+.font-myanmar-active .carousel-title,
+.font-myanmar-active .glow-stats-title,
+.font-myanmar-active .map-title,
+.font-myanmar-active .news-bento-title {
+  font-family: var(--font-myanmar), sans-serif !important;
+  font-size: clamp(24px, 3vw, 40px) !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0 !important;
+}
+.font-myanmar-active .mission-streak-headline {
+  max-width: 880px;
+  font-family: var(--font-myanmar), sans-serif;
+  font-size: clamp(24px, 3.1vw, 42px);
+  font-weight: 600;
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+.font-myanmar-active .mission-streak-card p {
+  font-size: 14.5px;
+  line-height: 2;
+}
+.font-myanmar-active .join-cta-title {
+  font-family: var(--font-myanmar), sans-serif;
+  font-size: clamp(24px, 3.1vw, 42px);
+  font-weight: 600;
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+.font-myanmar-active .join-cta-subtitle {
+  font-size: 14.5px;
+  line-height: 2.05;
+}
+.font-myanmar-active .aerial-headline {
+  font-family: var(--font-myanmar), sans-serif;
+  font-size: clamp(24px, 3.1vw, 42px);
+  line-height: 1.78;
+  letter-spacing: 0;
+}
+.font-myanmar-active .aerial-eyebrow,
+.font-myanmar-active .aerial-subtitle {
+  letter-spacing: 0;
+  line-height: 1.95;
 }
 
 /* Responsive Adjustments for New Awwwards Sections (360px -> 1920px) */

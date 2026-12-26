@@ -589,7 +589,7 @@ export const navItems = [
   { label: "Contact", href: "/contact" },
 ];
 
-export type SocialPlatform = "facebook" | "youtube" | "linkedin" | "x" | "instagram";
+export type SocialPlatform = "facebook" | "youtube";
 
 export type SocialLink = {
   platform: SocialPlatform;
@@ -598,11 +598,8 @@ export type SocialLink = {
 };
 
 export const socialLinks: SocialLink[] = [
-  { platform: "facebook", label: "MIEPS on Facebook", href: "https://www.facebook.com" },
+  { platform: "facebook", label: "MIEPS on Facebook", href: "https://www.facebook.com/MIEPSedu" },
   { platform: "youtube", label: "MIEPS on YouTube", href: "https://www.youtube.com/@MIEPS-Edu" },
-  { platform: "linkedin", label: "MIEPS on LinkedIn", href: "https://www.linkedin.com" },
-  { platform: "x", label: "MIEPS on X", href: "https://x.com" },
-  { platform: "instagram", label: "MIEPS on Instagram", href: "https://www.instagram.com" },
 ];
 
 export type ContactEmail = {
